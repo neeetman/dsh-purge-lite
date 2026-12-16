@@ -21,6 +21,22 @@
 
 ## 安装
 
+### 方法一：插件管理页安装本地目录（最简单）
+
+1. Clone 本仓库：
+
+   ```sh
+   git clone https://github.com/neeetman/dsh-purge-lite.git
+   ```
+
+2. 打开 DSH 的「插件」页 →「添加插件」→「安装第三方插件」。
+3. 在「包名或地址」里填入 clone 目录的绝对路径（例如 `D:\GitProjects\dsh-purge-lite`），确认安装并启用 `dsh-purge-lite`。
+4. 完全退出并重新打开对应的宿主（桌面端退出托盘再打开；Web 关闭 `dsh web` 再开），然后进入 **dsh-purge-lite** 的「清洗」页点「应用」。
+
+插件管理页会把插件装进当前运行的 profile：从桌面端安装会写入 `desktop`，从 Web UI 安装会写入 `web`。
+
+### 方法二：CLI
+
 在仓库根目录执行（将包名换成 `.`）：
 
 ```sh
