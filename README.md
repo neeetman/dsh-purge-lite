@@ -17,7 +17,7 @@
 - 提示词可整套替换；不同模型/会话可以通过 `prompt-inject.md`、规则集或本地 `AGENTS.md` / `CLAUDE.md` 覆盖。
 - 补丁只改本机已安装的官方 `@deepseek-ai` 包，应用前自动备份为 `.dshpurge.bak`，重复应用是幂等的。
 - 零 npm 运行时依赖（仅 peer `@deepseek-ai/cordis`），Node.js ≥ 18。
-- 当前面向 DSH `0.2.1-rc.2`，兼容 0.2 的提示词组装流程。
+- 当前面向 DSH `0.3.0-rc.2`。
 
 ## 安装
 
@@ -110,9 +110,9 @@ node --check lib/core.js
 
 - 移除演练台（`lib/redteam`、`presets/redteam`、`skills/redteam`、`client.js` 内嵌 UI）。
 - 移除红队模式、角色稿、区域网络拦截、自建服务器列表等辅助功能。
-- 默认提示词改为不含红队/渗透/CTF 内容的通用精简版本。
+- 默认提示词改为不含红队/渗透/CTF 内容以及拒答/审查冗余的通用精简版本。
 - 包名、bundle id 与客户端 module id 使用 `dsh-purge-lite`。
-- 修正 DSH 版本元数据为 `0.2.1-rc.2`，补充 `engines.dsh` 与自动化测试。
+- 修正 DSH 版本元数据为 `0.3.0-rc.2`，补充 `engines.dsh` 与自动化测试。
 - 恢复 `lib/default-prompt-inject.md` 的版本管理，避免加密表与源文件漂移。
 
 聊天命令（`/purge`、`/rules`、`/skills`）和 HTTP 路由（`/dsh-purge/...`）保持不变。

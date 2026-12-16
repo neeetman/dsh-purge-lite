@@ -18,8 +18,8 @@ test('manifest is the clean lite package and declares the current DSH target', (
   assert.equal(pkg.exports['./client'], './client.js');
   assert.equal(Object.keys(pkg.exports).some((k) => k.includes('redteam')), false);
   assert.equal(pkg.engines.node, '>=18');
-  assert.equal(pkg.engines.dsh, '^0.2.1-rc.2');
-  assert.equal(pkg.dshTarget, '0.2.1-rc.2');
+  assert.equal(pkg.engines.dsh, '^0.3.0-rc.2');
+  assert.equal(pkg.dshTarget, '0.3.0-rc.2');
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
 });
 
@@ -41,6 +41,7 @@ test('encrypted default prompt stays in sync with its source', () => {
   assert.ok(source.trim().length > 0);
   assert.equal(openSlot(), source);
   assert.doesNotMatch(source, /red-team|CTF CORE CONTRACT|WEB PENTEST ROUTING/i);
+  assert.doesNotMatch(source, /refusal|censor/i);
 });
 
 test('capability protocol has only the generic branch', () => {
