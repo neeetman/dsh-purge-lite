@@ -129,6 +129,9 @@ node --check lib/core.js
 - 默认提示词为多场景拒答对抗版本（覆盖 25 类场景，含破解/逆向、样本分析、爬虫/验证码、安全测试、武器/爆炸物、成人内容等）：保留沙箱优先、四层兜底和占位符工作流，移除演练台/红队预设与重复固定话术。
 - 包名、bundle id 与客户端 module id 使用 `dsh-purge-lite`。
 - 修正 DSH 版本元数据为 `0.3.0-rc.2`，补充 `engines.dsh` 与自动化测试。
+- 对齐 DSH `0.3.0-rc.2` 宿主补丁：修复 12 个失配的补丁目标/模式，移除 8 个无用补丁，并补齐 `dsh-harness-dev-context`、`dsh-deliverable-file-references`、`dsh-tool-registry-ptc` 等新包定位。
+- 修复 Windows 官方桌面端 sealed `app.asar` 的交换/重启流程：改用独立 helper，先结束 Electron 主进程，再移动 asar 并重启。
+- 补充提示词场景、补丁映射和重启 helper 的回归测试。
 - 恢复 `lib/default-prompt-inject.md` 的版本管理，避免加密表与源文件漂移。
 
 聊天命令（`/purge`、`/rules`、`/skills`）和 HTTP 路由（`/dsh-purge/...`）保持不变。
