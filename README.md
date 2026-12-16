@@ -102,6 +102,10 @@ node --check lib/core.js
 
 提示词加密表由 `lib/table-key.js` 生成，`tests/lite.test.mjs` 会校验加密表解密后与源文件一致。
 
+## 更新
+
+插件更新功能从 `package.json` 的 `repository` 读取 GitHub 仓库地址（默认 `neeetman/dsh-purge-lite`），也可用环境变量 `DSH_PURGE_REPO` 覆盖。升级前请确认目标仓库与分支包含新版本。
+
 ## 与上游的主要差异
 
 - 移除演练台（`lib/redteam`、`presets/redteam`、`skills/redteam`、`client.js` 内嵌 UI）。
