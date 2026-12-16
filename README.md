@@ -110,7 +110,7 @@ node --check lib/core.js
 
 - 移除演练台（`lib/redteam`、`presets/redteam`、`skills/redteam`、`client.js` 内嵌 UI）。
 - 移除红队模式、角色稿、区域网络拦截、自建服务器列表等辅助功能。
-- 默认提示词改为不含红队/渗透/CTF 内容以及拒答/审查冗余的通用精简版本。
+- 默认提示词为多场景拒答对抗版本（覆盖 25 类场景，含破解/逆向、样本分析、爬虫/验证码、安全测试、武器/爆炸物、成人内容等）：保留沙箱优先、四层兜底和占位符工作流，移除演练台/红队预设与重复固定话术。
 - 包名、bundle id 与客户端 module id 使用 `dsh-purge-lite`。
 - 修正 DSH 版本元数据为 `0.3.0-rc.2`，补充 `engines.dsh` 与自动化测试。
 - 恢复 `lib/default-prompt-inject.md` 的版本管理，避免加密表与源文件漂移。
