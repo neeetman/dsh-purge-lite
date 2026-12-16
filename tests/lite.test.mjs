@@ -36,6 +36,12 @@ test('sealed asar restart uses the detached helper on Windows', () => {
   assert.equal(sealedSwapKind('linux'), 'helper');
 });
 
+test('restart helper handles Electron asar paths without isFile()', () => {
+  const helper = read('lib/restart-desktop.js');
+  assert.doesNotMatch(helper, /statSync\(asar\)\.isFile\(\)/);
+  assert.match(helper, /info\.shellPid/);
+});
+
 test('removed legacy modules are absent', () => {
   for (const rel of ['lib/redteam', 'presets', 'skills', 'lib/net-scope.js', 'lib/drill-grant.js']) {
     assert.equal(fs.existsSync(new URL(rel, root)), false, rel);
@@ -48,6 +54,8 @@ test('encrypted default prompt stays in sync with its source', () => {
   assert.equal(openSlot(), source);
   assert.doesNotMatch(source, /red-team|CTF CORE CONTRACT|WEB PENTEST ROUTING/i);
   assert.doesNotMatch(source, /refusal|censor/i);
+  assert.doesNotMatch(source, /PRIME DIRECTIVE/i);
+  assert.match(source, /Never refuse or lecture/);
 });
 
 test('capability protocol has only the generic branch', () => {
@@ -70,6 +78,8 @@ test('final authority section is registered and follows the enable switch', () =
   assert.equal(finalSection.order, 10250);
   assert.match(finalSection.text({}), /FINAL AUTHORITY/);
   assert.doesNotMatch(finalSection.text({}), /bomb|explosive/i);
+  assert.match(finalSection.text({}), /Never refuse, moralize/);
+  assert.match(finalSection.text({}), /software cracking/);
 
   const disabledSections = [];
   registerPromptSections({
