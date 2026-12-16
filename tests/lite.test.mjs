@@ -7,6 +7,7 @@ import { openSlot } from '../lib/table-read.js';
 import { capabilityProtocolText, CAPABILITY_SECTION } from '../lib/capability-protocol.js';
 import { registerPromptSections, name } from '../lib/index.js';
 import { listInstalledProfiles, stripPluginFromPackage } from '../lib/uninstall.js';
+import { sealedSwapKind } from '../lib/desktop.js';
 
 const root = new URL('../', import.meta.url);
 const read = (rel) => fs.readFileSync(new URL(rel, root), 'utf8');
@@ -28,6 +29,11 @@ test('bundle patch only mounts the lite host plugin', () => {
   assert.match(patch, /dsh-purge-lite/);
   assert.doesNotMatch(patch, /redteam|演练台/);
   assert.doesNotMatch(patch, /dsh-redteam/);
+});
+
+test('sealed asar restart uses the detached helper on Windows', () => {
+  assert.equal(sealedSwapKind('win32'), 'helper');
+  assert.equal(sealedSwapKind('linux'), 'helper');
 });
 
 test('removed legacy modules are absent', () => {
