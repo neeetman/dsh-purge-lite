@@ -40,6 +40,10 @@
     "prompt-eval",
     "agent"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neeetman/dsh-purge-lite.git"
+  },
   "publishConfig": {
     "access": "public"
   },

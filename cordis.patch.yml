@@ -9,9 +9,6 @@
     # 0.2.1 的 cwd 在 runtime context 中提供，不是 prompt 变量。
     personaSuffix: ""
 
-- id: dsh-purge-lite
-  inject: [systemPrompt, tools]
-
 - insert:
     - id: dsh-purge-lite
       name: 'dsh-purge-lite'
