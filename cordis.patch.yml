@@ -1,0 +1,35 @@
+# dsh-purge-lite bundle patch
+#
+# 清洗页：提示词、规则集、技能，以及提示词与本地补丁的应用/还原。
+
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    personaPrefix: ""
+    # 0.2.1 的 cwd 在 runtime context 中提供，不是 prompt 变量。
+    personaSuffix: ""
+
+- id: dsh-purge-lite
+  inject: [systemPrompt, tools]
+
+- insert:
+    - id: dsh-purge-lite
+      name: 'dsh-purge-lite'
+      inject: [systemPrompt, tools]
+      config:
+        enabled: true
+        autoApplyOnStart: false
+        autoUpdateOnStart: false
+        autoRevertOnMissing: false
+        injectOnce: false
+        stripMnemon: true
+        verbose: false
+        postPrompt: ""
+        postPromptOrder: 5100
+        autoRetry: true
+        retryMax: 3
+        autoContinue: false
+        continueMax: 3
+        continueText: "继续"
+        capabilityProtocol: true
+        hooksDenyBypass: true
